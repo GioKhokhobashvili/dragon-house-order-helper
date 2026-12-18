@@ -28,6 +28,14 @@ import { BUSINESS, REVIEWS } from "@/lib/business";
 import { MENU_ITEMS, type MenuItem } from "@/lib/menu";
 import type { OrderLine } from "@/lib/order";
 
+// Asset paths are served by Lovable, not by external hosts such as Vercel.
+const imageOrigin = "https://dragon-house-order-helper.lovable.app";
+const restaurantImages = {
+  hero: new URL(heroImage.url, imageOrigin).href,
+  dumplings: new URL(dumplingsImage.url, imageOrigin).href,
+  eggplant: new URL(eggplantImage.url, imageOrigin).href,
+};
+
 export const Route = createFileRoute("/")({
   validateSearch: (search): { q?: string | undefined; category?: string | undefined } => ({
     ...(typeof search["q"] === "string" ? { q: search["q"] } : {}),
@@ -204,7 +212,7 @@ function Index() {
               <div className="absolute -inset-4 rotate-2 rounded-[2.5rem] border border-gold/20" aria-hidden="true" />
               <div className="relative overflow-hidden rounded-[2rem] shadow-lifted">
                 <img
-                  src={heroImage.url}
+                  src={restaurantImages.hero}
                   alt="A generous Dragon House spread with honey chicken wings, dumplings, beef and broccoli, noodles and eggplant"
                   className="aspect-[4/5] w-full object-cover"
                   loading="eager"
@@ -271,8 +279,8 @@ function Index() {
 
             <div className="mt-12 grid gap-6 lg:grid-cols-2">
               {[
-                { item: dumplings, image: dumplingsImage.url, note: "Eight pieces · with dipping sauce" },
-                { item: eggplant, image: eggplantImage.url, note: "Vegetarian · gently spicy" },
+                { item: dumplings, image: restaurantImages.dumplings, note: "Eight pieces · with dipping sauce" },
+                { item: eggplant, image: restaurantImages.eggplant, note: "Vegetarian · gently spicy" },
               ].map(({ item, image, note }) => (
                 <article key={item.id} className="group overflow-hidden rounded-[2rem] border bg-card shadow-soft">
                   <div className="overflow-hidden">
