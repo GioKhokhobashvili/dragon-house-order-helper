@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="16" fill="#8f2d24"/>
+  <rect x="5" y="5" width="54" height="54" rx="12" fill="none" stroke="#f5e9d2" stroke-opacity=".55" stroke-width="1.5"/>
+  <text x="32" y="45" text-anchor="middle" font-family="Georgia, serif" font-size="39" font-weight="700" fill="#fff8e9">龍</text>
+</svg>

@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application structure
+
+- Keep restaurant contact facts and menu data in `src/lib` so the page and ordering UI share one source of truth.
+- Treat phone calls as the final ordering step; the basket prepares an order summary and must not imply that food was ordered or paid for online.
